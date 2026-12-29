@@ -1,8 +1,10 @@
 import { RuleRegistry } from '@civ-clone/core-rule/RuleRegistry';
 import { TransportRegistry } from '@civ-clone/core-unit-transport/TransportRegistry';
 import { UnitImprovementRegistry } from '@civ-clone/core-unit-improvement/UnitImprovementRegistry';
-import { Yield as UnitYield } from '@civ-clone/core-unit/Rules/Yield';
-import { BaseYield } from '@civ-clone/core-unit/Rules/Yield';
+import {
+  BaseYield,
+  Yield as UnitYield,
+} from '@civ-clone/core-unit/Rules/Yield';
 import Unit from '@civ-clone/core-unit/Unit';
 import UnitImprovement from '@civ-clone/core-unit-improvement/UnitImprovement';
 import Yield from '@civ-clone/core-yield/Yield';
