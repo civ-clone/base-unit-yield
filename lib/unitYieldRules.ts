@@ -12,10 +12,11 @@ import {
   instance as unitImprovementRegistryInstance,
 } from '@civ-clone/core-unit-improvement/UnitImprovementRegistry';
 import {
+  BaseYield,
   Yield as UnitYield,
+  baseYield,
   unitYield,
 } from '@civ-clone/core-unit/Rules/Yield';
-import { BaseYield } from '@civ-clone/core-unit/Rules/Yield';
 import Criterion from '@civ-clone/core-rule/Criterion';
 import Effect from '@civ-clone/core-rule/Effect';
 import { ITransport } from '@civ-clone/core-unit-transport/Transport';
@@ -94,16 +95,12 @@ export const unitYieldRules = (
                 )
             ),
             new Effect((unit: Unit, unitYield: Yield): void => {
-              const baseYield = new YieldType();
-
-              ruleRegistry.process(
-                BaseYield,
-                <typeof Unit>unit.constructor,
-                baseYield
-              );
-
               unitYield.add(
-                baseYield.value() * modifier,
+                baseYield(
+                  ruleRegistry,
+                  <typeof Unit>unit.constructor,
+                  new YieldType()
+                ).value() * modifier,
                 UnitImprovementType.name
               );
             })
